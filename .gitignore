@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+
+# Google OAuth client files and saved sign-ins: never commit these
+client_secret*.json
+credentials.json
+token.json
+
+# receipt-logger's own files, in case --home points inside the repository
+config.json
+ledger.json
+fields.json
+add.lock
+*.tmp
+
+# Receipts kept next to the code
+receipts/
+Receipts/
+/*.pdf
+/*.png
+/*.jpg
+/*.jpeg
+/*.heic

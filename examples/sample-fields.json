@@ -1,0 +1,8 @@
+{
+  "date": "2026-03-12",
+  "provider": "example clinic",
+  "amount": "$125",
+  "category": "medical",
+  "for": "Sample Patient",
+  "notes": "Office visit"
+}

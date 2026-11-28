@@ -1,0 +1,21 @@
+Dry run: nothing is uploaded or logged.
+
+Receipt     examples/sample-receipt.pdf (PDF, 1,389 bytes)
+SHA-256     7c09bc5c29231e36113a400c341c541878eb9bb5eb9e9f1c07ad4ada4d7356cf
+Upload as   2026-03-12_example-clinic_sample-patient_125.00_7c09bc5c.pdf
+Into        Drive folder "Receipts" / "2026"
+Log to      sheet "Receipt log", range Receipts!A:I
+
+Row to append:
+  A  Date of service  2026-03-12
+  B  Provider         Example Clinic
+  C  Amount           125.00
+  D  Category         Medical
+  E  For              Sample Patient
+  F  Receipt link     (Drive link, added after the upload)
+  G  File name        2026-03-12_example-clinic_sample-patient_125.00_7c09bc5c.pdf
+  H  SHA-256          7c09bc5c29231e36113a400c341c541878eb9bb5eb9e9f1c07ad4ada4d7356cf
+  I  Notes            Office visit
+
+Duplicate check: no match in this computer's ledger. A real run also checks the sheet and Drive before writing anything.
+No config yet, so this used the default layout. Run "python3 -m receipt_logger init" before a real upload.

@@ -1,0 +1,2 @@
+# Keep the sample receipt byte for byte: its SHA-256 appears in the README and the tests.
+*.pdf binary
