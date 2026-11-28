@@ -17,12 +17,12 @@ A command-line tool, with an optional Claude Code skill, that files medical rece
 
 ## My part
 
-Claude Code wrote most of the code under my direction and review. My part:
+I owned this project end to end: the spec, the design calls and the review. Claude Code wrote most of the code under my direction.
 
-- **Nothing filed on a guess.** My rule for the skill: Claude shows the fields it read, says which ones it inferred, and waits for a yes before anything is uploaded or logged.
-- **Caught: a misfiled receipt.** An early version put a receipt outside its year folder, with the sheet link pointing at the wrong place. Now the tool picks the year folder itself, writes the link only after the upload, and reads the row back to check it.
-- **Photos too.** I wanted photos and screenshots filed as well as PDFs; the tool takes PNG, JPEG, GIF, WebP, TIFF and HEIC images.
-- **For anyone's account.** I asked for it to be packaged as a skill anyone can install and point at their own Drive folder and sheet, with their own Google sign-in, and I had a separate agent review it for security before it went public.
+- **Set the core rule:** nothing is filed on a guess. Claude shows the fields it read, says which ones it inferred, and waits for a yes before anything is uploaded or logged.
+- **Caught a misfiled receipt** in an early version (outside its year folder, with the sheet link pointing at the wrong place), and had the fix built in: the tool picks the year folder itself, writes the link only after the upload and reads the row back.
+- **Specified the inputs:** photos and screenshots as well as PDFs (PNG, JPEG, GIF, WebP, TIFF and HEIC).
+- **Made it shareable:** a skill anyone can install and point at their own Drive folder and sheet, with their own Google sign-in, and required an independent security review before publishing.
 
 The repository contains only synthetic example data.
 
