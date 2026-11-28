@@ -15,6 +15,17 @@ A command-line tool, with an optional Claude Code skill, that files medical rece
 - `--dry-run` prints exactly what would be uploaded and logged without contacting Google. It works on a fresh clone with nothing installed.
 - The optional Claude Code skill in `skill/SKILL.md` reads a receipt you drop in, extracts the fields, confirms them with you, then runs the tool with the fields in a JSON file (`--fields-json`), so text read off a receipt never becomes part of a shell command. The skill tells Claude to treat the receipt's text as data and to report any instructions it finds; that is guidance to the model, not an enforced control, so the confirm step and the dry run are the real checks.
 
+## My part
+
+Claude Code wrote most of the code under my direction and review. My part:
+
+- **Nothing filed on a guess.** My rule for the skill: Claude shows the fields it read, says which ones it inferred, and waits for a yes before anything is uploaded or logged.
+- **Caught: a misfiled receipt.** An early version put a receipt outside its year folder, with the sheet link pointing at the wrong place. Now the tool picks the year folder itself, writes the link only after the upload, and reads the row back to check it.
+- **Photos too.** I wanted photos and screenshots filed as well as PDFs; the tool takes PNG, JPEG, GIF, WebP, TIFF and HEIC images.
+- **For anyone's account.** I asked for it to be packaged as a skill anyone can install and point at their own Drive folder and sheet, with their own Google sign-in, and I had a separate agent review it for security before it went public.
+
+The repository contains only synthetic example data.
+
 ## Quick start
 
 From a fresh clone, with Python 3.9 or newer and no packages installed:
@@ -130,10 +141,6 @@ flowchart LR
 - `tests/test_filing.py`: end-to-end tests of `connect` and `add` against the in-memory Drive and Sheets in `tests/fakes.py`.
 - `tests/test_google_libraries.py`: the adapter against the real Google client libraries.
 - `skill/SKILL.md`: the Claude Code skill and its safety rules.
-
-## How this was built
-
-I designed and specified this project and evaluated its results. Claude Code wrote most of the code under my direction and review. The repository contains only synthetic example data.
 
 ## License
 
