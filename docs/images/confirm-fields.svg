@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="386" viewBox="0 0 900 386" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="The confirm step: Claude lists each field with the receipt line it came from, marks the category as inferred, and asks before filing.">
+<rect x="0.5" y="0.5" width="899" height="385" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="28" y="34" font-size="13" fill="#1f2328"><tspan font-weight="600">Claude</tspan><tspan fill="#59636e">  ·  receipt-logger skill, before filing</tspan></text>
+<text x="28" y="64" font-size="14" fill="#1f2328">I read sample-receipt.pdf. Please check these fields before I file it:</text>
+<rect x="16" y="82" width="868" height="28" fill="#f6f8fa"/>
+<text x="28" y="101" font-size="12" font-weight="600" fill="#59636e">Field</text>
+<text x="190" y="101" font-size="12" font-weight="600" fill="#59636e">Value to file</text>
+<text x="410" y="101" font-size="12" font-weight="600" fill="#59636e">On the receipt</text>
+<line x1="16" y1="110" x2="884" y2="110" stroke="#d0d7de"/>
+<text x="28" y="131" fill="#1f2328">Date of service</text>
+<text x="190" y="131" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" fill="#1f2328">2026-03-12</text>
+<text x="410" y="131" fill="#1f2328"><tspan font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">Date of service: March 12, 2026</tspan><tspan fill="#59636e" font-size="12" xml:space="preserve"></tspan></text>
+<line x1="16" y1="142" x2="884" y2="142" stroke="#d0d7de"/>
+<text x="28" y="163" fill="#1f2328">Provider</text>
+<text x="190" y="163" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" fill="#1f2328">example clinic</text>
+<text x="410" y="163" fill="#1f2328"><tspan font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">Example Clinic</tspan><tspan fill="#59636e" font-size="12" xml:space="preserve">  (heading)</tspan></text>
+<line x1="16" y1="174" x2="884" y2="174" stroke="#d0d7de"/>
+<text x="28" y="195" fill="#1f2328">Amount paid</text>
+<text x="190" y="195" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" fill="#1f2328">$125</text>
+<text x="410" y="195" fill="#1f2328"><tspan font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">Patient paid (card) $125.00</tspan><tspan fill="#59636e" font-size="12" xml:space="preserve">  (what was paid, not the $210.00 charge)</tspan></text>
+<rect x="16" y="206" width="868" height="32" fill="#fff8e1"/>
+<line x1="16" y1="206" x2="884" y2="206" stroke="#d0d7de"/>
+<text x="28" y="227" fill="#1f2328">Category</text>
+<text x="190" y="227" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" fill="#1f2328">medical</text>
+<rect x="256" y="213" width="62" height="19" rx="9.5" fill="#fff1c2" stroke="#d4a72c"/>
+<text x="287" y="226" font-size="11" fill="#7d4e00" text-anchor="middle">inferred</text>
+<text x="410" y="227" font-style="italic" fill="#59636e">not printed on the receipt</text>
+<line x1="16" y1="238" x2="884" y2="238" stroke="#d0d7de"/>
+<text x="28" y="259" fill="#1f2328">For</text>
+<text x="190" y="259" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" fill="#1f2328">Sample Patient</text>
+<text x="410" y="259" fill="#1f2328"><tspan font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">Patient: Sample Patient</tspan><tspan fill="#59636e" font-size="12" xml:space="preserve"></tspan></text>
+<line x1="16" y1="270" x2="884" y2="270" stroke="#d0d7de"/>
+<text x="28" y="291" fill="#1f2328">Notes</text>
+<text x="190" y="291" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" fill="#1f2328">Office visit</text>
+<text x="410" y="291" fill="#1f2328"><tspan font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">Visit: Office visit</tspan><tspan fill="#59636e" font-size="12" xml:space="preserve"></tspan></text>
+<line x1="16" y1="302" x2="884" y2="302" stroke="#d0d7de"/>
+<text x="28" y="336" font-size="14" fill="#1f2328">I inferred the category; the rest is printed on the receipt.</text>
+<text x="28" y="364" font-size="14" font-weight="600" fill="#1f2328">File it? Reply yes, or tell me what to change.</text>
+</svg>

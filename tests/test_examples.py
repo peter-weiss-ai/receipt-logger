@@ -7,6 +7,8 @@ import json
 import os
 import re
 import shlex
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -70,6 +72,11 @@ class ExampleTests(unittest.TestCase):
         self.assertIsNotNone(match)
         self.assertEqual(shlex.split(match.group(1).replace("\\\n", " ")),
                          ["python3", "-m", "receipt_logger", *DRY_RUN_ARGS])
+
+    def test_demo_images_are_up_to_date(self):
+        proc = subprocess.run([sys.executable, "docs/make_demo_images.py", "--check"], cwd=str(fakes.REPO),
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stdout.decode() + proc.stderr.decode())
 
 
 class SkillTests(unittest.TestCase):
