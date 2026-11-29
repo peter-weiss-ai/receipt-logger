@@ -135,6 +135,8 @@ flowchart LR
 
 Designed by me, built with Claude Code. The repository contains only synthetic example data.
 
+More projects: [github.com/peter-weiss-ai](https://github.com/peter-weiss-ai).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Not affiliated with or endorsed by Google.
