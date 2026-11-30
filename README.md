@@ -8,7 +8,7 @@ A command-line tool, with an optional Claude Code skill, that files medical rece
 
 ![Dry run on the sample receipt, excerpt: the stable file name, the Drive folder, the sheet and the row to append, and the duplicate check; nothing is uploaded or logged](docs/images/dry-run.svg)
 
-**[A one-minute walkthrough →](docs/DEMO.md)**
+**[See a receipt go through →](docs/DEMO.md)**
 
 ## What it does
 

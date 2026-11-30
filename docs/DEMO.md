@@ -1,7 +1,8 @@
 # Demo
 
-A one-minute tour with the made-up receipt in `examples/`. No Google account is touched. The images are drawn from
-the repository's own files by [make_demo_images.py](make_demo_images.py), and a test checks they are current.
+One receipt, from the file you drop in to a dry run that shows where it would be filed. The receipt and its fields
+are made up and live in `examples/`, and no Google account is touched. [make_demo_images.py](make_demo_images.py)
+draws the images from those files, and a test checks they are up to date.
 
 ## 1. Drop in a receipt
 
