@@ -6,14 +6,14 @@ A command-line tool, with an optional Claude Code skill, that files medical rece
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.9 to 3.13](https://img.shields.io/badge/python-3.9%20to%203.13-blue.svg)
 
-![Dry run on the sample receipt, excerpt: the stable file name, the Drive folder, the sheet and the row to append, and the duplicate check; nothing is uploaded or logged](docs/images/dry-run.svg)
+![A dry run on the sample receipt, excerpt: the file name built from its details, the Drive folder, the sheet and the row it would add, and the duplicate check; nothing is uploaded or logged](docs/images/dry-run.svg)
 
 **[See a receipt go through →](docs/DEMO.md)**
 
 ## What it does
 
 - Checks a receipt before anything leaves your computer: the file must really be a PDF or an image (judged by its first bytes, not its extension), the date of service can't be in the future or have a two-digit year, and the amount must be positive with at most two decimals.
-- Uploads the file into a subfolder per year under a stable name such as `2026-03-12_example-clinic_sample-patient_125.00_7c09bc5c.pdf`, then appends a row: date of service, provider, amount, category, who it was for, a link to the file, the file name, its SHA-256 and a note. The column order is yours to set.
+- Uploads the file into a subfolder per year under a name built from its details, such as `2026-03-12_example-clinic_sample-patient_125.00_7c09bc5c.pdf`, then appends a row: date of service, provider, amount, category, who it was for, a link to the file, the file name, its SHA-256 (a fingerprint of the file's contents) and a note. The column order is yours to set.
 - Refuses to log the same receipt twice: the same file (same SHA-256), or the same details (date, provider, amount and person, ignoring case, spacing and punctuation in the provider name, with `&` read as "and"). A real run checks the sheet and looks in Drive for an earlier upload of the same file; a dry run checks a local ledger of the receipts logged from this computer.
 - Reads the new row back from the sheet and reports any cell that differs from what it wrote.
 - `--dry-run` prints exactly what would be uploaded and logged without contacting Google. It works on a fresh clone with nothing installed.
