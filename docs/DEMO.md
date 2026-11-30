@@ -19,7 +19,7 @@ then go into a JSON file like `examples/sample-fields.json`, so receipt text nev
 
 ## 3. Dry run
 
-![Dry run, excerpt: the stable file name, the Drive folder "Receipts" / "2026", the sheet range, the first five cells of the row, and the duplicate check](images/dry-run.svg)
+![Dry run, excerpt: the file name built from the receipt's details, the Drive folder "Receipts" / "2026", the sheet range, the first five cells of the row, and the duplicate check](images/dry-run.svg)
 
 The tool checks and tidies the fields (`example clinic` becomes `Example Clinic`, `$125` becomes `125.00`), names
 the file, and shows the Drive folder, the sheet row and the duplicate check. This is a dry run: nothing is uploaded
