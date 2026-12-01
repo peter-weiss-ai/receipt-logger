@@ -45,6 +45,22 @@ SCOPE_NOTES = {
 }
 
 
+def wider_access_note(home: Path, wanted: Sequence[str]) -> Optional[str]:
+    """One line saying the saved sign-in grants more than the config asks for, or None when it doesn't.
+
+    The sign-in is reused as long as it covers the config, so narrowing the
+    config (say, from a folder of your own to one the tool creates) does not
+    narrow the access. Nothing is blocked; the line says how to drop it.
+    Scope names read from the token file are untrusted text, hence shown().
+    """
+    extra = config.extra_scopes(config.token_scopes(Path(home) / config.TOKEN_NAME), list(wanted))
+    if not extra:
+        return None
+    access = core.shown(core.describe_scopes(extra), 200)
+    return (f"the saved sign-in grants more than this config asks for: {access}. "
+            f'To drop the wider access, run "{PROG} logout --revoke", then connect to sign in again.')
+
+
 @dataclass
 class Context:
     home: Path
@@ -231,7 +247,11 @@ def cmd_init(args, ctx: Context) -> int:
     ctx.say(f"  Columns       {', '.join(cfg.columns)}")
     ctx.say(f"  People        {', '.join(cfg.people) or '(no fixed list)'}")
     ctx.say(f"  Categories    {', '.join(cfg.categories)}")
-    ctx.say("Google access: " + SCOPE_NOTES[tuple(cfg.scopes)])
+    wider = wider_access_note(ctx.home, cfg.scopes)
+    if wider:  # the usual note would promise limits that the saved sign-in doesn't have
+        ctx.say(f"Google access: this config asks for {core.describe_scopes(cfg.scopes)}, but {wider}")
+    else:
+        ctx.say("Google access: " + SCOPE_NOTES[tuple(cfg.scopes)])
     home = f" --home {config.display_path(ctx.home)}" if ctx.home_flag else ""
     ctx.say("Next, get a Google OAuth client file (step 2 of \"Real uploads\" in the README), then run:")
     ctx.say(f"  {PROG} connect --client-secrets PATH{home}")
@@ -270,9 +290,17 @@ def _default_revoke(token_path: Path) -> bool:
     return google_adapter.revoke_token(token_path)
 
 
+def _warn_if_wider(ctx: Context, cfg: config.Config) -> None:
+    """Before a command uses the saved sign-in: say so, in one line, if it grants more than the config needs."""
+    wider = wider_access_note(ctx.home, cfg.scopes)
+    if wider:
+        ctx.say(f"Warning: {wider}")
+
+
 def cmd_connect(args, ctx: Context) -> int:
     path = ctx.home / config.CONFIG_NAME
     cfg = config.load_config(path)
+    _warn_if_wider(ctx, cfg)
     client = ctx.client_factory(ctx, cfg, args.client_secrets)
     core.ensure_destination(client, cfg, save=lambda c: config.save_config(path, c), say=ctx.say)
     return 0
@@ -391,6 +419,7 @@ def cmd_add(args, ctx: Context) -> int:
         raise config.ConfigError(f"The Drive folder and sheet aren't set up yet. Run: {PROG} connect")
     with config.exclusive_lock(ctx.home):  # read the ledger and the sheet, then write, with no other add between
         prior = config.ledger_records(config.load_ledger(ledger_path))
+        _warn_if_wider(ctx, cfg)
         client = ctx.client_factory(ctx, cfg, args.client_secrets)
         filed = core.file_receipt(client, cfg, receipt, prior, allow_duplicate=args.allow_duplicate, say=ctx.say)
         try:
@@ -458,7 +487,10 @@ def cmd_status(args, ctx: Context) -> int:
         say(f"Sign-in      saved at {config.display_path(token)}{note}")
         granted = config.token_scopes(token)
         if granted:
-            say(f"             grants {core.describe_scopes(granted)}")
+            say(f"             grants {core.shown(core.describe_scopes(granted), 200)}")
+        wider = wider_access_note(ctx.home, cfg.scopes) if cfg_path.exists() else None
+        if wider:
+            say(f"             WARNING: {wider}")
     else:
         say("Sign-in      none saved (connect signs in)")
 

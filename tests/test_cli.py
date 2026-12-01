@@ -25,6 +25,19 @@ def setUpModule():
     fakes.block_network(unittest.addModuleCleanup)
 
 
+def save_sign_in(home, *scopes):
+    """A saved sign-in in `home` that grants the given scopes (and holds no real token)."""
+    config.ensure_private_dir(home)
+    token = Path(home) / config.TOKEN_NAME
+    token.write_text(json.dumps({"refresh_token": "placeholder", "scopes": google_adapter.scope_urls(scopes)}))
+    os.chmod(token, 0o600)
+    return token
+
+
+WIDER = ("the saved sign-in grants more than this config asks for: drive (all of your Google Drive). To drop the "
+         'wider access, run "python3 -m receipt_logger logout --revoke", then connect to sign in again.')
+
+
 class NoGoogle:
     """A client factory that fails the test if a command tries to reach Google."""
 
@@ -141,6 +154,27 @@ class InitTests(CliCase):
                          (FOLDER_ID, [core.SCOPE_DRIVE], False))
         self.assertIn("needs full Drive access", out)
 
+    def test_a_wider_saved_sign_in_is_named_instead_of_promising_narrow_access(self):
+        # set up with a folder of your own (full Drive access), sign in, then switch to a folder the tool creates
+        self.assertEqual(self.run_cli("init", "--defaults", "--folder", FOLDER_ID)[0], 0)
+        save_sign_in(self.home, core.SCOPE_DRIVE)
+        code, out, _ = self.run_cli("init", "--defaults", "--force")
+        self.assertEqual((code, self.config().scopes), (0, [core.SCOPE_DRIVE_FILE]))
+        self.assertIn("Google access: this config asks for drive.file (only files receipt-logger creates), but "
+                      + WIDER, out)
+        self.assertNotIn("ask only for drive.file access", out)
+        self.assertNotIn("nothing else in your Drive", out)
+        self.assertEqual(len([line for line in out.splitlines() if "saved sign-in" in line]), 1, "one line")
+        # an existing sheet keeps Drive at drive.file, which the old sign-in still exceeds
+        code, out, _ = self.run_cli("init", "--defaults", "--sheet", SHEET_ID, "--force")
+        self.assertIn(WIDER, out)
+        self.assertNotIn("Drive access stays limited", out)
+        # once the sign-in matches the config, the usual note is back
+        save_sign_in(self.home, core.SCOPE_DRIVE_FILE)
+        code, out, _ = self.run_cli("init", "--defaults", "--force")
+        self.assertIn("ask only for drive.file access", out)
+        self.assertNotIn("saved sign-in", out)
+
     def test_custom_layout(self):
         code, _, _ = self.run_cli("init", "--defaults", "--columns", "service_date,provider,amount,-,link",
                                   "--range", "'Receipt log'!B2:F", "--categories", "Dental, Vision")
@@ -209,6 +243,28 @@ class AddTests(CliCase):
         self.assertIn("delete that row from the sheet and run add again", err)
         self.assertEqual(len(self.client.uploads()), 1)
         self.assertNotIn(3, self.client.tab(cfg.spreadsheet_id, "Receipts"))
+
+    def test_connect_and_add_warn_once_about_a_wider_saved_sign_in_and_carry_on(self):
+        self.assertEqual(self.run_cli("init", "--defaults")[0], 0)
+        save_sign_in(self.home, core.SCOPE_DRIVE)
+        self.client = fakes.FakeClient()
+        code, out, err = self.run_cli("connect", client=self.client)
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(out.splitlines()[0], "Warning: " + WIDER)
+        self.assertEqual(out.count("saved sign-in"), 1, "one warning line")
+        self.assertIn("Connected.", out)
+        code, out, err = self.run_cli(*SAMPLE_ARGS, client=self.client)
+        self.assertEqual((code, err), (0, ""), "the warning does not block the run")
+        self.assertEqual(out.splitlines()[0], "Warning: " + WIDER)
+        self.assertEqual(out.count("saved sign-in"), 1)
+        self.assertIn("Logged in sheet row 2", out)
+        self.assertEqual(len(self.ledger()), 1)
+        code, out, _ = self.run_cli(*SAMPLE_ARGS, "--dry-run")
+        self.assertNotIn("Warning", out, "a dry run does not sign in, so it has nothing to warn about")
+        # with a sign-in that matches the config there is no warning
+        save_sign_in(self.home, core.SCOPE_DRIVE_FILE)
+        code, out, _ = self.run_cli("connect", client=self.client)
+        self.assertNotIn("Warning", out)
 
     def test_read_back_problem_is_an_error_but_still_recorded(self):
         self.connect()
@@ -466,6 +522,23 @@ class StatusAndLogoutTests(CliCase):
         if os.name == "posix":
             self.assertIn("readable only by you", out)
         self.assertNotIn(self.CANARY, out)
+
+    def test_status_warns_when_the_saved_sign_in_is_wider_than_the_config(self):
+        self.run_cli("init", "--defaults")
+        save_sign_in(self.home, core.SCOPE_DRIVE)
+        code, out, _ = self.run_cli("status")
+        self.assertEqual(code, 0)
+        self.assertIn("Access       drive.file (only files receipt-logger creates)", out)
+        self.assertIn("             grants drive (all of your Google Drive)", out)
+        self.assertIn("             WARNING: " + WIDER, out)
+        save_sign_in(self.home, core.SCOPE_DRIVE_FILE, core.SCOPE_SHEETS)
+        out = self.run_cli("status")[1]
+        self.assertIn("WARNING: the saved sign-in grants more than this config asks for: spreadsheets (all of your "
+                      "Google Sheets).", out)
+        save_sign_in(self.home, core.SCOPE_DRIVE_FILE)
+        self.assertNotIn("WARNING", self.run_cli("status")[1])
+        (self.home / config.CONFIG_NAME).unlink()  # no config: nothing to compare the sign-in with
+        self.assertNotIn("WARNING", self.run_cli("status")[1])
 
     @unittest.skipUnless(os.name == "posix", "permissions are POSIX-only")
     def test_status_warns_about_a_readable_token(self):

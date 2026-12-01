@@ -226,6 +226,17 @@ class TokenScopeTests(unittest.TestCase):
         self.assertFalse(config.scopes_covered([], [f]))
         self.assertTrue(config.scopes_covered(google_adapter.scope_urls([d]), [f, s]))
 
+    def test_extra_scopes_are_what_a_sign_in_grants_beyond_the_config(self):
+        f, d, s = core.SCOPE_DRIVE_FILE, core.SCOPE_DRIVE, core.SCOPE_SHEETS
+        self.assertEqual(config.extra_scopes([f], [f]), [])
+        self.assertEqual(config.extra_scopes([d], [f]), [d])
+        self.assertEqual(config.extra_scopes([d], [f, s]), [d])
+        self.assertEqual(config.extra_scopes([f, s], [f]), [s])
+        self.assertEqual(config.extra_scopes([f, s], [d]), [], "full Drive access covers both")
+        self.assertEqual(config.extra_scopes([f], [f, s]), [], "a narrower sign-in has nothing extra")
+        self.assertEqual(config.extra_scopes(google_adapter.scope_urls([d, d, f]), [f]), [d], "full names, once each")
+        self.assertEqual(config.extra_scopes([], [f]), [])
+
 
 if __name__ == "__main__":
     unittest.main()

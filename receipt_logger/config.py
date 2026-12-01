@@ -369,3 +369,18 @@ def scopes_covered(granted: list, wanted: list) -> bool:
             continue  # full Drive access also covers drive.file and the Sheets API
         return False
     return True
+
+
+def extra_scopes(granted: list, wanted: list) -> list:
+    """The granted scopes (short names, in order, once each) that reach further than the wanted scopes do.
+
+    A saved sign-in is reused whenever it covers what the config needs, so one
+    made for an earlier, wider config keeps that access after the config is
+    narrowed. This is what it still has beyond the config: for a drive sign-in
+    and a drive.file config, ["drive"].
+    """
+    extra = []
+    for scope in map(short_scope, granted):
+        if scope not in extra and not scopes_covered(list(wanted), [scope]):
+            extra.append(scope)
+    return extra

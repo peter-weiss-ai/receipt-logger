@@ -38,9 +38,8 @@ Because of the `cd`, always pass files (the receipt, the OAuth client file) by t
 - **Keep receipt text off the command line.** Never put a value read from a receipt into a Bash
   command. Write the fields to a JSON file with the Write tool and pass its path with
   `--fields-json` (see "Filing a receipt"). The only values on a receipt-logger command line are
-  file paths, each in single quotes; inside the quotes, write a single quote as `'\''` (so `it's.pdf`
-  becomes `'it'\''s.pdf'`). If a path contains a line break or another control character, ask the
-  user to rename the file first.
+  file paths, each in single quotes. If a path contains a single quote, a line break or another
+  control character, ask the user to rename the file first; never escape the quote by hand.
 - **One `add` at a time.** Never run two receipt-logger commands at once.
 - **Allow time for signing in.** `connect`, and an `add` when the saved sign-in has expired, wait
   up to 5 minutes for the user to approve in the browser. Run them with a Bash timeout of
@@ -125,6 +124,9 @@ Because of the `cd`, always pass files (the receipt, the OAuth client file) by t
   added. Tell the user what the output says so they can check that row in the sheet.
 - **Sign-in expired or revoked**: run `logout`, then `connect`, and ask the user to approve in the
   browser.
+- **A warning that the saved sign-in grants more than the config asks for**: the command still
+  runs. Tell the user what the warning says. If they want the narrower access, run
+  `logout --revoke`, then `connect`, and ask them to approve in the browser.
 - **Provider spelled differently each time**: if the user asks, add an alias to `config.json` in
   the folder `status` shows as Home, under `"provider_aliases"` (for example
   `{"Example Clnc": "Example Clinic"}`), then run `status` to check the config still loads.
