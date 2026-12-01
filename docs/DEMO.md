@@ -1,14 +1,14 @@
 # Demo
 
 One receipt, from the file you drop in to a dry run that shows where it would be filed. The receipt and its fields
-are made up and live in `examples/`, and no Google account is touched. [make_demo_images.py](make_demo_images.py)
+live in `examples/`, and no Google account is touched. [make_demo_images.py](make_demo_images.py)
 draws the images from those files, and a test checks they are up to date.
 
 ## 1. Drop in a receipt
 
 <img src="images/receipt.png" width="560" alt="The sample receipt: Example Clinic, office visit on March 12, 2026, charges $210.00, insurance adjustment -$85.00, patient paid $125.00">
 
-The skill reads a PDF or a photo of the receipt. This one is fictional; `examples/make_sample_receipt.py` writes it.
+The skill reads a PDF or a photo of the receipt. `examples/make_sample_receipt.py` writes this one.
 
 ## 2. Confirm the fields
 

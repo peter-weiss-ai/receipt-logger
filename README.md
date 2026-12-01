@@ -32,7 +32,7 @@ python3 -m receipt_logger add examples/sample-receipt.pdf --date 2026-03-12 \
   --notes "Office visit" --dry-run
 ```
 
-The dry run reads the fictional receipt in `examples/` and prints:
+The dry run reads the sample receipt in `examples/` and prints:
 
 ```text
 Dry run: nothing is uploaded or logged.
@@ -119,7 +119,6 @@ flowchart LR
 
 ## Limits
 
-- It keeps records; it is not tax advice. Whether an expense can be reimbursed from an HSA or FSA depends on your plan and the tax rules, so check with your plan administrator or a tax professional.
 - Real uploads need your own Google Cloud OAuth client, and Google may show an "unverified app" warning when you sign in to a personal app like this.
 - With drive.file, the tool only sees files created through your Google Cloud project. If you set up a new project, it can't see the old folder.
 - Duplicate checks compare against the sheet (and, in a dry run, this computer's ledger). A receipt typed into the sheet by hand with a different provider spelling or amount won't be caught.
@@ -139,10 +138,10 @@ flowchart LR
 
 ## Credits
 
-Designed by me, built with Claude Code. The repository contains only synthetic example data.
+Designed by me, built with Claude Code.
 
 More projects: [github.com/peter-weiss-ai](https://github.com/peter-weiss-ai).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Not affiliated with or endorsed by Google.
+MIT. See [LICENSE](LICENSE).
