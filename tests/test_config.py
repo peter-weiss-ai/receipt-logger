@@ -108,7 +108,7 @@ class ConfigTests(unittest.TestCase):
     def test_invalid_settings(self):
         cases = [
             ([], "JSON object"),
-            ({"colour": "blue"}, "Unknown setting"),
+            ({"color": "blue"}, "Unknown setting"),
             ({"version": 2}, "version 2"),
             ({"drive_folder_id": "short"}, "Google Drive folder id"),
             ({"drive_folder_name": None}, "drive_folder_name"),

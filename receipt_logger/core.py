@@ -112,7 +112,7 @@ def printable(value: object) -> str:
     """Text that is safe to print: control, format and line-separator characters become "?".
 
     A receipt's file name can hold terminal escape sequences or bidirectional
-    overrides; printed as is, they could retitle the terminal, recolour it, or
+    overrides; printed as is, they could retitle the terminal, recolor it, or
     make the output (which an agent may read) say something it doesn't. Tabs
     are kept.
     """
