@@ -1,6 +1,6 @@
 # receipt-logger
 
-A command-line tool, with an optional Claude Code skill, that files medical receipts, for example for a health savings account (HSA) or flexible spending account (FSA): it uploads each receipt to a Google Drive folder and adds a row to a Google Sheet, so the paperwork for a reimbursement is in one place years later.
+A command-line tool, with an optional Claude Code skill, that files medical receipts for a health savings account (HSA) or flexible spending account (FSA): it uploads each receipt to a Google Drive folder and adds a row to a Google Sheet, so the paperwork for a reimbursement is in one place years later.
 
 [![tests](https://github.com/peter-weiss-ai/receipt-logger/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/receipt-logger/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
